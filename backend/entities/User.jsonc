@@ -1,0 +1,45 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "buyer",
+        "seller",
+        "admin",
+        "support",
+        "moderator"
+      ],
+      "default": "buyer"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "is_seller": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_suspended": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_login": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seller_profile_id": {
+      "type": "string"
+    }
+  }
+}

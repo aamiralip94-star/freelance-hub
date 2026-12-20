@@ -1,0 +1,38 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "participant_1_id": {
+      "type": "string"
+    },
+    "participant_2_id": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "last_message": {
+      "type": "string"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "unread_count_1": {
+      "type": "number",
+      "default": 0
+    },
+    "unread_count_2": {
+      "type": "number",
+      "default": 0
+    },
+    "is_archived": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "participant_1_id",
+    "participant_2_id"
+  ]
+}

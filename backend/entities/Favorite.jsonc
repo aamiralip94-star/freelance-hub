@@ -1,0 +1,16 @@
+{
+  "name": "Favorite",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "gig_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "gig_id"
+  ]
+}

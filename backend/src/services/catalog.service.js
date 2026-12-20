@@ -1,0 +1,3 @@
+import {Category} from '../models/index.js';
+export const defaultCategories=[['graphics-design','Graphics & Design'],['programming-tech','Programming & Tech'],['website-builders','Website Builders'],['ecommerce','E-commerce & Online Stores'],['digital-marketing','Digital Marketing'],['writing-translation','Writing & Translation'],['video-animation','Video & Animation'],['music-audio','Music & Audio'],['business','Business'],['ai-services','AI Services'],['photography','Photography'],['consulting','Consulting']];
+export async function ensureCatalog(){for(const [index,[slug,name]]of defaultCategories.entries())await Category.updateOne({slug},{$setOnInsert:{slug,name,order:index+1,is_active:true}},{upsert:true});}

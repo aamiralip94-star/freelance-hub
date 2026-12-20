@@ -1,0 +1,164 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string"
+    },
+    "buyer_id": {
+      "type": "string"
+    },
+    "seller_id": {
+      "type": "string"
+    },
+    "gig_id": {
+      "type": "string"
+    },
+    "gig_title": {
+      "type": "string"
+    },
+    "package_type": {
+      "type": "string",
+      "enum": [
+        "basic",
+        "standard",
+        "premium"
+      ]
+    },
+    "price": {
+      "type": "number"
+    },
+    "service_fee": {
+      "type": "number"
+    },
+    "total_amount": {
+      "type": "number"
+    },
+    "commission_amount": {
+      "type": "number"
+    },
+    "seller_earnings": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "requirements_pending",
+        "in_progress",
+        "delivered",
+        "revision",
+        "completed",
+        "cancelled",
+        "refunded",
+        "disputed"
+      ],
+      "default": "pending"
+    },
+    "delivery_days": {
+      "type": "number"
+    },
+    "revisions_allowed": {
+      "type": "number"
+    },
+    "revisions_used": {
+      "type": "number",
+      "default": 0
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cancelled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "delivered_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "cancellation_reason": {
+      "type": "string"
+    },
+    "is_escrow_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_escrow_released": {
+      "type": "boolean",
+      "default": false
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "buyer_id",
+    "seller_id",
+    "gig_id",
+    "price"
+  ]
+}

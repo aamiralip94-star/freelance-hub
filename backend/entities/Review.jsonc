@@ -1,0 +1,55 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "gig_id": {
+      "type": "string"
+    },
+    "reviewer_id": {
+      "type": "string"
+    },
+    "seller_id": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "communication_rating": {
+      "type": "number"
+    },
+    "quality_rating": {
+      "type": "number"
+    },
+    "value_rating": {
+      "type": "number"
+    },
+    "comment": {
+      "type": "string"
+    },
+    "seller_response": {
+      "type": "string"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "flagged",
+        "removed"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "order_id",
+    "gig_id",
+    "reviewer_id",
+    "rating"
+  ]
+}

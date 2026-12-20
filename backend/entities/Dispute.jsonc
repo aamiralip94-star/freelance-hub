@@ -1,0 +1,61 @@
+{
+  "name": "Dispute",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "opened_by_id": {
+      "type": "string"
+    },
+    "against_id": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "quality",
+        "delivery",
+        "communication",
+        "fraud",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "evidence_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "under_review",
+        "resolved_buyer",
+        "resolved_seller",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "resolution": {
+      "type": "string"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "order_id",
+    "opened_by_id",
+    "reason",
+    "description"
+  ]
+}

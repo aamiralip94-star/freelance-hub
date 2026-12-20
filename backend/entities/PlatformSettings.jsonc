@@ -1,0 +1,27 @@
+{
+  "name": "PlatformSettings",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "commission",
+        "payment",
+        "email",
+        "seo",
+        "appearance"
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "value"
+  ]
+}
