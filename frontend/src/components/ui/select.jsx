@@ -1,0 +1,14 @@
+import React from 'react';
+import * as Primitive from '@radix-ui/react-select';
+import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { cn } from '@/lib/utils';
+export const Select = Primitive.Root;
+export const SelectGroup = Primitive.Group;
+export const SelectValue = Primitive.Value;
+export const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) => <Primitive.Trigger ref={ref} className={cn('flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm', className)} {...props}>{children}<Primitive.Icon asChild><ChevronDown className="h-4 w-4 opacity-50" /></Primitive.Icon></Primitive.Trigger>);
+export const SelectScrollUpButton = React.forwardRef((props, ref) => <Primitive.ScrollUpButton ref={ref} {...props}><ChevronUp className="h-4 w-4" /></Primitive.ScrollUpButton>);
+export const SelectScrollDownButton = React.forwardRef((props, ref) => <Primitive.ScrollDownButton ref={ref} {...props}><ChevronDown className="h-4 w-4" /></Primitive.ScrollDownButton>);
+export const SelectContent = React.forwardRef(({ className, children, position = 'popper', ...props }, ref) => <Primitive.Portal><Primitive.Content ref={ref} position={position} className={cn('relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md', className)} {...props}><SelectScrollUpButton /><Primitive.Viewport className="p-1 min-w-[var(--radix-select-trigger-width)]">{children}</Primitive.Viewport><SelectScrollDownButton /></Primitive.Content></Primitive.Portal>);
+export const SelectLabel = React.forwardRef(({ className, ...props }, ref) => <Primitive.Label ref={ref} className={cn('px-2 py-1.5 text-sm font-semibold', className)} {...props} />);
+export const SelectItem = React.forwardRef(({ className, children, ...props }, ref) => <Primitive.Item ref={ref} className={cn('relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent data-[disabled]:opacity-50', className)} {...props}><span className="absolute left-2"><Primitive.ItemIndicator><Check className="h-4 w-4" /></Primitive.ItemIndicator></span><Primitive.ItemText>{children}</Primitive.ItemText></Primitive.Item>);
+export const SelectSeparator = React.forwardRef(({ className, ...props }, ref) => <Primitive.Separator ref={ref} className={cn('my-1 h-px bg-muted', className)} {...props} />);

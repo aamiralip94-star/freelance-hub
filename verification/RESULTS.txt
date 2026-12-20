@@ -1,0 +1,8 @@
+Automated verification: 40 tests passed, 0 failed.
+Frontend production build: passed (bundle size warning remains).
+Backend production dependency audit: 0 reported vulnerabilities.
+Frontend dependency audit: 0 reported vulnerabilities.
+Browser checks: owner login/admin operations, account settings, AI pricing/configuration, Add Funds missing-provider error.
+External integrations: no real charge, payout, refund, identity verification, email delivery or ad activation performed.
+Local Ollama adapter tested against a mock server. Real model not installed/configured here.
+See SETUP.md for limits and required live-provider/settlement checks.

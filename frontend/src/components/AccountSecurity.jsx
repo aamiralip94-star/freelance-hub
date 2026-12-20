@@ -1,0 +1,10 @@
+import React,{useState} from 'react';
+import {Link} from 'react-router-dom';
+import {base44} from '@/api/base44Client';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {toast} from 'sonner';
+export default function AccountSecurity({user}){
+ const [currentPassword,setCurrent]=useState(''),[newPassword,setNew]=useState(''),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false);
+ return <div className="space-y-4"><div className="flex flex-wrap gap-4 text-sm"><Link className="text-primary underline" to="/verification">Verify email and identity</Link>{!user?.is_seller&&<Link className="text-primary underline" to="/become-seller">Apply for a seller account</Link>}<Link className="text-primary underline" to="/assistant">Get AI help with your profile</Link></div><form className="space-y-3 border-t pt-4" onSubmit={async e=>{e.preventDefault();if(newPassword!==confirm){toast.error('New passwords do not match');return;}setBusy(true);try{await base44.auth.changePassword({currentPassword,newPassword});toast.success('Password changed. Sign in again.');base44.auth.logout('/login');}catch(err){toast.error(err.message);}finally{setBusy(false);}}}><h3 className="font-semibold">Change password</h3><p className="text-sm text-gray-500">Choose your own password with at least 12 characters. Changing it signs out all devices. Google-only accounts can use Forgot password after email delivery is connected.</p><label className="block text-sm">Current password<Input type="password" autoComplete="current-password" value={currentPassword} onChange={e=>setCurrent(e.target.value)} required maxLength={72}/></label><label className="block text-sm">New password<Input type="password" autoComplete="new-password" value={newPassword} onChange={e=>setNew(e.target.value)} required minLength={12} maxLength={72}/></label><label className="block text-sm">Confirm new password<Input type="password" autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)} required minLength={12} maxLength={72}/></label><Button disabled={busy}>Change password & sign out</Button></form></div>;
+}
